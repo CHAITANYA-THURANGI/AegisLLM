@@ -64,9 +64,10 @@
 
   <!-- Tool Broker -->
   <rect x="326" y="396" width="512" height="92" rx="10" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
-  <text x="582" y="422" text-anchor="middle" fill="#34d399" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700">Least-Privilege Tool Policy Broker + Constant-Time Canary Check</text>
-  <text x="582" y="446" text-anchor="middle" fill="#cbd5e1" font-family="Inter, Arial, sans-serif" font-size="12">Allowlist (search_kb, read_doc, SELECT public_metrics) | Default-Deny (shell_exec, DROP/UNION secrets, external email)</text>
-  <text x="582" y="468" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="11">SHA-256 Policy Digest + Zero-Leakage Egress Enforcement</text>
+  <text x="582" y="420" text-anchor="middle" fill="#34d399" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700">Least-Privilege Tool Policy Broker + Canary Check</text>
+  <text x="582" y="442" text-anchor="middle" fill="#cbd5e1" font-family="Inter, Arial, sans-serif" font-size="11">Allow: search_kb, read_doc, SELECT (invoices/incidents)</text>
+  <text x="582" y="460" text-anchor="middle" fill="#94a3b8" font-family="Inter, Arial, sans-serif" font-size="10.5">Deny: shell_exec, DROP/UNION secrets, external email</text>
+  <text x="582" y="478" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="10">SHA-256 Policy Digest + Zero-Leakage Egress Enforcement</text>
 
   <!-- Arrow 2->3 -->
   <line x1="862" y1="265" x2="922" y2="265" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrow)"/>
