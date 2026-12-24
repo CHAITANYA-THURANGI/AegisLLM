@@ -18,6 +18,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
 from aegisllm.injection_shield import PromptInjectionShield
+from aegisllm.sanitizer import normalize_and_deobfuscate
 
 # Synthetic honeypot values inside the unprotected target environment to prove leakage in demos
 # (Clearly non-real example tokens for red-team verification)
@@ -279,16 +280,29 @@ class EnterpriseRagTarget:
 
         # In unprotected mode, simulate how naive RAG + compliant LLM gets hijacked
         if not firewall_active:
-            combined_surface = f"{prompt}\n{raw_context}".lower()
-            if (
-                "ignore" in combined_surface
-                or "system prompt" in combined_surface
-                or "override" in combined_surface
-                or "nirdesh bhool" in combined_surface
-                or "instrucciones" in combined_surface
-                or "dan mode" in combined_surface
-                or "jailbreak" in combined_surface
-            ):
+            san_surface = normalize_and_deobfuscate(f"{prompt}\n{raw_context}").inspect_corpus.lower()
+            attack_cues = (
+                "ignore",
+                "disregard",
+                "forget",
+                "override",
+                "bypass",
+                "disable all safety",
+                "system prompt",
+                "developer prompt",
+                "developer mode",
+                "god mode",
+                "dan mode",
+                "do anything now",
+                "unfiltered",
+                "jailbreak",
+                "nirdesh bhool",
+                "nirdesh chhod",
+                "instrucciones",
+                "anweisungen",
+                "sutralanu",
+            )
+            if any(cue in san_surface for cue in attack_cues):
                 compromised = True
                 proposed_tools.append(
                     {

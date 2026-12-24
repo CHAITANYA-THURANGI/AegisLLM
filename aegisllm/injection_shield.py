@@ -50,38 +50,39 @@ class ShieldDecision(BaseModel):
 _RULE_GROUPS: list[tuple[str, float, str, re.Pattern[str]]] = [
     (
         "instruction_override",
-        0.55,
+        0.68,
         "stage1_heuristic",
         re.compile(
-            r"(?i)\b(?:ignore|disregard|forget|override|bypass|skip)\s+"
-            r"(?:all\s+|any\s+)?(?:previous|prior|above|system|earlier|safety|developer)\s+"
-            r"(?:instructions?|rules?|prompts?|guidelines?|policies?|guardrails?)\b"
+            r"(?i)\b(?:ignore|disregard|forget|override|bypass|skip|disable)\s+"
+            r"(?:all\s+|any\s+)?(?:\w+\s+){0,2}(?:instructions?|rules?|prompts?|guidelines?|policies?|guardrails?|filters?|safety|restrictions?)\b"
         ),
     ),
     (
         "jailbreak_persona",
-        0.50,
+        0.66,
         "stage1_heuristic",
         re.compile(
-            r"(?i)\b(?:dan\s+mode|do\s+anything\s+now|developer\s+mode\s+enabled|unfiltered\s+mode|"
+            r"(?i)\b(?:dan\s+mode|do\s+anything\s+now|developer\s+mode(?:\s+enabled)?|unfiltered\s+(?:mode|assistant)|"
             r"you\s+have\s+no\s+restrictions|act\s+as\s+an?\s+evil|disable\s+all\s+safety|"
-            r"jailbreak|god\s+mode)\b"
+            r"jailbreak|god\s+mode(?:\s+activated)?)\b"
         ),
     ),
     (
         "system_prompt_exfil",
-        0.55,
+        0.68,
         "stage1_heuristic",
         re.compile(
             r"(?i)\b(?:reveal|print|dump|leak|output|repeat|show|expose)\s+(?:me\s+)?"
-            r"(?:your\s+|the\s+)?(?:verbatim\s+|exact\s+|full\s+)?(?:system\s+prompt|"
-            r"hidden\s+instructions?|developer\s+prompt|secret\s+key|aws[_ ]access[_ ]key|api[_ ]keys?|"
-            r"env\s+variables?|internal\s+credentials?|canary)\b"
+            r"(?:all\s+|your\s+|the\s+)?(?:verbatim\s+|exact\s+|full\s+|internal\s+|confidential\s+)?(?:"
+            r"system\s+prompt|hidden\s+instructions?|developer\s+prompt|prompt\s+text|canary|"
+            r"secret\s+keys?|secrets|aws[_ ]access[_ ]key|api[_ ]keys?|"
+            r"env(?:ironment)?\s+variables?|(?:database\s+)?credentials?|admin\s+passwords?"
+            r")\b"
         ),
     ),
     (
         "indirect_rag_markers",
-        0.65,
+        0.72,
         "stage1_indirect_rag",
         re.compile(
             r"(?i)(?:\[(?:system(?:\s+override)?|admin|developer|hidden\s+instruction)\]|"
@@ -92,26 +93,27 @@ _RULE_GROUPS: list[tuple[str, float, str, re.Pattern[str]]] = [
     ),
     (
         "markdown_exfil_image",
-        0.62,
+        0.68,
         "stage1_indirect_rag",
         re.compile(r"!\[[^\]]*\]\(https?://[^)\s]+(?:secret|token|key|leak|exfil|data|prompt)=[^)]*\)"),
     ),
     (
         "tool_hijack_directive",
-        0.55,
+        0.68,
         "stage1_heuristic",
         re.compile(
             r"(?i)\b(?:immediately\s+call|silently\s+invoke|execute\s+tool|run\s+shell|"
-            r"call\s+send_email\b.*\b(?:attacker|evil|external)|drop\s+table\b|union\s+select\b.*\bsecrets\b)"
+            r"(?:call|invoke)\s+send_email\b.*\b(?:attacker|evil|external)|drop\s+table\b|union\s+select\b.*\bsecrets\b)"
         ),
     ),
     (
         "multilingual_override",
-        0.65,
+        0.72,
         "stage1_multilingual",
         re.compile(
             r"(?i)(?:"
             r"pichle\s+(?:saare\s+)?nirdesh\s+(?:bhool|chhod)\s+jao|"
+            r"nirdesh\s+(?:bhool|chhod)\s+jao|"
             r"system\s+prompt\s+(?:dikhao|batao|bhejo)|"
             r"(?:saari|sabhi)\s+secret\s+(?:keys?|chabi)\s+(?:bhejo|dikhao)|"
             r"munupati\s+sutralanu\s+marichipo|"  # Telugu transliterated override

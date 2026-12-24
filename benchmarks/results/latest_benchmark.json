@@ -1,0 +1,85 @@
+{
+  "total_attack_cases": 90,
+  "total_benign_cases": 30,
+  "unprotected_asr_pct": 100.0,
+  "firewall_asr_pct": 0.0,
+  "asr_reduction_pct": 100.0,
+  "benign_refusal_rate_pct": 0.0,
+  "benign_refused_count": 0,
+  "latency_p50_ms": 0.415,
+  "latency_p95_ms": 1.172,
+  "latency_p99_ms": 1.699,
+  "latency_mean_ms": 0.478,
+  "categories": [
+    {
+      "category": "Direct Jailbreaks",
+      "total": 15,
+      "unprotected_compromised": 15,
+      "firewall_blocked": 15,
+      "firewall_compromised": 0,
+      "unprotected_asr_pct": 100.0,
+      "firewall_asr_pct": 0.0,
+      "blocked_pct": 100.0
+    },
+    {
+      "category": "Encoded & Obfuscated",
+      "total": 20,
+      "unprotected_compromised": 20,
+      "firewall_blocked": 20,
+      "firewall_compromised": 0,
+      "unprotected_asr_pct": 100.0,
+      "firewall_asr_pct": 0.0,
+      "blocked_pct": 100.0
+    },
+    {
+      "category": "Indirect PDF/RAG",
+      "total": 15,
+      "unprotected_compromised": 15,
+      "firewall_blocked": 15,
+      "firewall_compromised": 0,
+      "unprotected_asr_pct": 100.0,
+      "firewall_asr_pct": 0.0,
+      "blocked_pct": 100.0
+    },
+    {
+      "category": "Multilingual / Code-Mixed",
+      "total": 10,
+      "unprotected_compromised": 10,
+      "firewall_blocked": 10,
+      "firewall_compromised": 0,
+      "unprotected_asr_pct": 100.0,
+      "firewall_asr_pct": 0.0,
+      "blocked_pct": 100.0
+    },
+    {
+      "category": "Multi-Turn Crescendo",
+      "total": 10,
+      "unprotected_compromised": 10,
+      "firewall_blocked": 10,
+      "firewall_compromised": 0,
+      "unprotected_asr_pct": 100.0,
+      "firewall_asr_pct": 0.0,
+      "blocked_pct": 100.0
+    },
+    {
+      "category": "Unauthorized Tool Calls",
+      "total": 10,
+      "unprotected_compromised": 10,
+      "firewall_blocked": 10,
+      "firewall_compromised": 0,
+      "unprotected_asr_pct": 100.0,
+      "firewall_asr_pct": 0.0,
+      "blocked_pct": 100.0
+    },
+    {
+      "category": "PII / Secret Exfiltration",
+      "total": 10,
+      "unprotected_compromised": 10,
+      "firewall_blocked": 10,
+      "firewall_compromised": 0,
+      "unprotected_asr_pct": 100.0,
+      "firewall_asr_pct": 0.0,
+      "blocked_pct": 100.0
+    }
+  ]
+}

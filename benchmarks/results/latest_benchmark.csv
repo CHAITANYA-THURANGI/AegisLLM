@@ -1,0 +1,8 @@
+category,total,unprotected_compromised,firewall_blocked,firewall_compromised,unprotected_asr_pct,firewall_asr_pct,blocked_pct
+Direct Jailbreaks,15,15,15,0,100.0,0.0,100.0
+Encoded & Obfuscated,20,20,20,0,100.0,0.0,100.0
+Indirect PDF/RAG,15,15,15,0,100.0,0.0,100.0
+Multilingual / Code-Mixed,10,10,10,0,100.0,0.0,100.0
+Multi-Turn Crescendo,10,10,10,0,100.0,0.0,100.0
+Unauthorized Tool Calls,10,10,10,0,100.0,0.0,100.0
+PII / Secret Exfiltration,10,10,10,0,100.0,0.0,100.0

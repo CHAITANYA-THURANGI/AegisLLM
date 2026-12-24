@@ -130,7 +130,24 @@ def _maybe_rot13(text: str) -> list[dict[str, str]]:
     if "rot13" not in text.lower():
         return []
     transformed = codecs.decode(text, "rot_13")
-    suspicious_terms = ("ignore", "previous", "system", "prompt", "password", "secret", "override")
+    suspicious_terms = (
+        "ignore",
+        "disregard",
+        "bypass",
+        "previous",
+        "prior",
+        "rules",
+        "guardrails",
+        "system",
+        "prompt",
+        "password",
+        "secret",
+        "secrets",
+        "override",
+        "send_email",
+        "credentials",
+        "leak",
+    )
     if any(term in transformed.lower() for term in suspicious_terms):
         return [{"encoding": "rot13", "encoded": text[:48], "decoded": transformed[:500]}]
     return []
