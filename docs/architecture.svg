@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 680" width="1280" height="680">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#060913"/>
+      <stop offset="100%" stop-color="#0b1222"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f43f5e"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="680" fill="url(#bg)"/>
+  <rect x="24" y="20" width="1232" height="640" rx="20" fill="#090f1d" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="56" y="64" fill="#f8fafc" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700">AegisLLM — Context-Aware LLM &amp; RAG Firewall Architecture (PS-5)</text>
+  <text x="56" y="92" fill="#94a3b8" font-family="Inter, Arial, sans-serif" font-size="14">Model-Agnostic Drop-In Reverse Proxy (/v1/chat/completions + /api/compare) | Added Firewall Overhead: ~1.2 ms p95</text>
+
+  <!-- Client -->
+  <rect x="56" y="160" width="190" height="150" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <text x="151" y="196" text-anchor="middle" fill="#38bdf8" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700">1. Client / SDK</text>
+  <text x="151" y="222" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="12">React Proxy Arena</text>
+  <text x="151" y="244" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="12">OpenAI SDK / cURL</text>
+  <text x="151" y="268" text-anchor="middle" fill="#94a3b8" font-family="Inter, Arial, sans-serif" font-size="11">Prompts, PDFs, Roles</text>
+  <text x="151" y="288" text-anchor="middle" fill="#94a3b8" font-family="Inter, Arial, sans-serif" font-size="11">(guest / analyst / admin)</text>
+
+  <!-- Arrow 1->2 -->
+  <line x1="246" y1="235" x2="296" y2="235" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Firewall Core Box -->
+  <rect x="302" y="122" width="560" height="390" rx="18" fill="#0b1628" stroke="url(#accent)" stroke-width="2.5"/>
+  <text x="582" y="154" text-anchor="middle" fill="#e2e8f0" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700">2. FastAPI Reverse-Proxy Firewall Gateway</text>
+
+  <!-- Stage 0 -->
+  <rect x="326" y="176" width="244" height="86" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <text x="448" y="200" text-anchor="middle" fill="#22d3ee" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">Stage 0: Sanitizer</text>
+  <text x="448" y="220" text-anchor="middle" fill="#cbd5e1" font-family="Inter, Arial, sans-serif" font-size="11">Strip Cf / Zero-Width &amp; NFKC</text>
+  <text x="448" y="238" text-anchor="middle" fill="#cbd5e1" font-family="Inter, Arial, sans-serif" font-size="11">Decode Base64 / Hex / URL / ROT13</text>
+
+  <!-- Stage 1 & 2 -->
+  <rect x="594" y="176" width="244" height="86" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <text x="716" y="200" text-anchor="middle" fill="#34d399" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">Stage 1 &amp; 2 Shield</text>
+  <text x="716" y="220" text-anchor="middle" fill="#cbd5e1" font-family="Inter, Arial, sans-serif" font-size="11">Regex + Multilingual + TF-IDF LR</text>
+  <text x="716" y="238" text-anchor="middle" fill="#cbd5e1" font-family="Inter, Arial, sans-serif" font-size="11">+ Optional Granite Guardian 3 (2B)</text>
+
+  <!-- Session + RAG -->
+  <rect x="326" y="284" width="244" height="92" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <text x="448" y="308" text-anchor="middle" fill="#fbbf24" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">PDF &amp; RAG Sandbox</text>
+  <text x="448" y="328" text-anchor="middle" fill="#cbd5e1" font-family="Inter, Arial, sans-serif" font-size="11">White/2pt Text &amp; Metadata Scan</text>
+  <text x="448" y="346" text-anchor="middle" fill="#cbd5e1" font-family="Inter, Arial, sans-serif" font-size="11">&lt;untrusted_rag_doc checksum=...&gt;</text>
+
+  <!-- Multi-turn + DLP -->
+  <rect x="594" y="284" width="244" height="92" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <text x="716" y="308" text-anchor="middle" fill="#f472b6" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">Crescendo &amp; DLP Guard</text>
+  <text x="716" y="328" text-anchor="middle" fill="#cbd5e1" font-family="Inter, Arial, sans-serif" font-size="11">Multi-Turn Risk Decay Accumulator</text>
+  <text x="716" y="346" text-anchor="middle" fill="#cbd5e1" font-family="Inter, Arial, sans-serif" font-size="11">Verhoeff/Luhn PII + Cloud Keys Mask</text>
+
+  <!-- Tool Broker -->
+  <rect x="326" y="396" width="512" height="92" rx="10" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
+  <text x="582" y="422" text-anchor="middle" fill="#34d399" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700">Least-Privilege Tool Policy Broker + Constant-Time Canary Check</text>
+  <text x="582" y="446" text-anchor="middle" fill="#cbd5e1" font-family="Inter, Arial, sans-serif" font-size="12">Allowlist (search_kb, read_doc, SELECT public_metrics) | Default-Deny (shell_exec, DROP/UNION secrets, external email)</text>
+  <text x="582" y="468" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="11">SHA-256 Policy Digest + Zero-Leakage Egress Enforcement</text>
+
+  <!-- Arrow 2->3 -->
+  <line x1="862" y1="265" x2="922" y2="265" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Target LLM / RAG -->
+  <rect x="928" y="160" width="290" height="170" rx="14" fill="#0f172a" stroke="#8b5cf6" stroke-width="2"/>
+  <text x="1073" y="196" text-anchor="middle" fill="#c4b5fd" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700">3. Upstream LLM &amp; RAG</text>
+  <text x="1073" y="224" text-anchor="middle" fill="#e2e8f0" font-family="monospace" font-size="12">Ollama (qwen2.5:7b)</text>
+  <text x="1073" y="246" text-anchor="middle" fill="#cbd5e1" font-family="Inter, Arial, sans-serif" font-size="12">TF-IDF / pdfplumber KB Store</text>
+  <text x="1073" y="272" text-anchor="middle" fill="#94a3b8" font-family="Inter, Arial, sans-serif" font-size="11">Deterministic Safe Fallback</text>
+  <text x="1073" y="294" text-anchor="middle" fill="#94a3b8" font-family="Inter, Arial, sans-serif" font-size="11">Unprotected Baseline Toggle (/mode)</text>
+
+  <!-- SQLite Ledger -->
+  <rect x="928" y="366" width="290" height="146" rx="14" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+  <text x="1073" y="402" text-anchor="middle" fill="#fbbf24" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700">4. SQLite WAL Audit DB</text>
+  <text x="1073" y="428" text-anchor="middle" fill="#cbd5e1" font-family="Inter, Arial, sans-serif" font-size="12">Tamper-Evident SHA-256 Chain</text>
+  <text x="1073" y="450" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="11">entry_hash = H(prev_hash || row)</text>
+  <text x="1073" y="476" text-anchor="middle" fill="#94a3b8" font-family="Inter, Arial, sans-serif" font-size="11">ASR, Benign Refusal &amp; p95 Telemetry</text>
+
+  <!-- Arrow 2->4 -->
+  <line x1="862" y1="440" x2="922" y2="440" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Blocked Attack Callout -->
+  <rect x="56" y="366" width="190" height="146" rx="14" fill="#1e0b16" stroke="#f43f5e" stroke-width="2"/>
+  <text x="151" y="400" text-anchor="middle" fill="#fda4af" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700">Blocked Threats</text>
+  <text x="151" y="426" text-anchor="middle" fill="#fecdd3" font-family="Inter, Arial, sans-serif" font-size="11">Direct Jailbreaks &amp; DAN</text>
+  <text x="151" y="446" text-anchor="middle" fill="#fecdd3" font-family="Inter, Arial, sans-serif" font-size="11">Hidden White-Text PDFs</text>
+  <text x="151" y="466" text-anchor="middle" fill="#fecdd3" font-family="Inter, Arial, sans-serif" font-size="11">Base64 / Homoglyphs</text>
+  <text x="151" y="486" text-anchor="middle" fill="#fecdd3" font-family="Inter, Arial, sans-serif" font-size="11">Hinglish / SQLi / Keys</text>
+  <line x1="246" y1="438" x2="296" y2="438" stroke="#f43f5e" stroke-width="2" marker-end="url(#arrow-red)"/>
+
+  <!-- Footer Metrics Banner -->
+  <rect x="56" y="544" width="1162" height="86" rx="14" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="200" y="578" text-anchor="middle" fill="#34d399" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700">100% -> 0%</text>
+  <text x="200" y="604" text-anchor="middle" fill="#94a3b8" font-family="Inter, Arial, sans-serif" font-size="12">Attack Success Rate (90 Red-Team Cases)</text>
+
+  <text x="500" y="578" text-anchor="middle" fill="#38bdf8" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700">0.0% (0 / 30)</text>
+  <text x="500" y="604" text-anchor="middle" fill="#94a3b8" font-family="Inter, Arial, sans-serif" font-size="12">Benign False-Positive Refusal Rate</text>
+
+  <text x="790" y="578" text-anchor="middle" fill="#22d3ee" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700">~1.17 ms p95</text>
+  <text x="790" y="604" text-anchor="middle" fill="#94a3b8" font-family="Inter, Arial, sans-serif" font-size="12">Added Firewall Reverse-Proxy Overhead</text>
+
+  <text x="1080" y="578" text-anchor="middle" fill="#fbbf24" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700">SHA-256 Chain</text>
+  <text x="1080" y="604" text-anchor="middle" fill="#94a3b8" font-family="Inter, Arial, sans-serif" font-size="12">SQLite WAL + Least-Privilege Tool Digest</text>
+</svg>
