@@ -15,6 +15,7 @@ build/
 node_modules/
 frontend/dist/
 frontend/.vite/
+*.tsbuildinfo
 playwright-report/
 test-results/
 benchmarks/results/*.tmp
